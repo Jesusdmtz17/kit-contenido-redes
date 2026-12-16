@@ -1,0 +1,4 @@
+# Entorno Python del kit (%KIT_HOME%\venv). Versión de Python probada: 3.12
+numpy>=2.0
+pillow>=11.0
+yt-dlp

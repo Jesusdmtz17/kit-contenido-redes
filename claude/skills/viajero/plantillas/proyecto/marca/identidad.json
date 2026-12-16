@@ -1,0 +1,22 @@
+{
+  "colores": {
+    "principal": "#FFE373",
+    "secundario": "#5A2D12",
+    "acento": "#F2A33A",
+    "claro": "#FFF6DC",
+    "oscuro": "#15110D",
+    "blanco": "#FFFFFF"
+  },
+  "fuentes": {
+    "titulos": "marca/fuentes/TITULOS.ttf",
+    "subtitulos": "marca/fuentes/SUBTITULOS.ttf"
+  },
+  "subtitulos": {
+    "tamano": 64,
+    "ancho_max": 720,
+    "centro_y": 1352,
+    "sombra": true,
+    "color": "principal"
+  },
+  "lut": null
+}

@@ -1,0 +1,22 @@
+{
+  "fps": 30,
+  "lut": "marca/luts/marca.cube",
+  "salida": "salida/2026-01-15_titulo_9x16_sin-musica.mp4",
+  "segmentos": [
+    {"archivo": "brutos/01_llegada.mp4", "inicio": 5.6, "duracion": 2.8},
+    {"archivo": "brutos/02_iphone.mov", "inicio": 0.3, "duracion": 3.0, "hdr": true},
+    {"archivo": "brutos/03_detalle.mp4", "inicio": 1.0, "duracion": 3.2, "velocidad": 0.8},
+    {"archivo": "brutos/foto_portada.jpg", "inicio": 0, "duracion": 3.0}
+  ],
+  "voces": [
+    {"archivo": "audios/Aud1.m4a", "inicio": 0.0, "transcripcion": "trabajo/transcripciones/Aud1.json"},
+    {"archivo": "audios/Aud2.m4a", "inicio": 7.5, "transcripcion": "trabajo/transcripciones/Aud2.json"},
+    {"archivo": "brutos/02_iphone.mov", "inicio": 2.8, "desde": 0.3, "duracion": 3.0,
+     "transcripcion": "trabajo/transcripciones/02_iphone.json", "transcripcion_hasta": 3.0,
+     "pasaaltos": 100}
+  ],
+  "subtitulos": {"reemplazos": {"jalar": "halar"}},
+  "tarjetas": [
+    {"texto": "Precio entrada", "inicio": 4.0, "fin": 6.5, "centro_y": 700, "fuente": "titulos", "tamano": 80}
+  ]
+}
