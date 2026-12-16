@@ -36,16 +36,20 @@ class Carrusel:
         self.cfg = json.loads(ruta_json.read_text(encoding="utf-8"))
         self.p = ruta_json.resolve().parent.parent
         ident = self.p / "marca" / "identidad.json"
-        if not ident.exists():
-            sys.exit("Falta marca/identidad.json (colores y fuentes de la marca).")
-        self.ident = json.loads(ident.read_text(encoding="utf-8"))
+        self.ident = json.loads(ident.read_text(encoding="utf-8")) if ident.exists() else {}  # sin marca: colores y fuente base
 
     def color(self, nombre: str) -> tuple:
         paleta = {**BASE, **self.ident.get("colores", {})}
         return hex_rgb(paleta.get(nombre, nombre))
 
     def fuente(self, clave: str, tam: int) -> ImageFont.FreeTypeFont:
-        return ImageFont.truetype(str(self.p / self.ident["fuentes"][clave]), tam)
+        ruta = self.ident.get("fuentes", {}).get(clave)
+        if ruta and (self.p / ruta).exists():
+            return ImageFont.truetype(str(self.p / ruta), tam)
+        for respaldo in ("C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/arial.ttf"):
+            if Path(respaldo).exists():
+                return ImageFont.truetype(respaldo, tam)
+        sys.exit(f"Falta la fuente '{clave}' (marca/identidad.json).")
 
     def foto(self, s: dict) -> Image.Image:
         im = ImageOps.exif_transpose(Image.open(self.p / s["foto"])).convert("RGB")

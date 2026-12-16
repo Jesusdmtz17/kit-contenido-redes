@@ -5,6 +5,7 @@
 - Red principal y duración objetivo:
 - ¿Serie o video aislado?:
 - Cámaras presentes:
+- Modo: marca / edición directa (se pregunta al empezar)
 - Estado: idea / guion / grabado / borrador / entregado
 
 ## Orden de los clips

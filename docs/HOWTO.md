@@ -45,6 +45,12 @@ Con la plantilla, esa sesión arranca como **distribuidor** (ver sección 8).
 > También puedes decirle a Claude: "Crea el proyecto Cascada y organiza los videos que tengo en Descargas dentro de
 > `brutos`". Te preguntará antes de mover archivos.
 
+### Dos modos: con marca o edición directa
+
+Al empezar un proyecto, Claude pregunta si quieres **montar una identidad de marca** o **ir directo a la edición**. En
+edición directa solo se usa el motor de video (montaje, color, audio, subtítulos, render) con fuente y colores base, sin
+perfil, tendencias ni captions; puedes pasar al modo Marca más adelante.
+
 ## 2. Qué poner en cada carpeta
 
 | Carpeta | Qué va | Consejos |

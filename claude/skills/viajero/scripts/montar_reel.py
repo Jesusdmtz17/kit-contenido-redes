@@ -145,9 +145,15 @@ class Montaje:
 
     def fuente(self, clave: str, tam: int) -> ImageFont.FreeTypeFont:
         ruta = self.ident.get("fuentes", {}).get(clave)
-        if not ruta or not self.ruta(ruta).exists():
-            sys.exit(f"Falta la fuente '{clave}': ponla en marca/fuentes/ y regístrala en marca/identidad.json")
-        return ImageFont.truetype(str(self.ruta(ruta)), tam)
+        if ruta and self.ruta(ruta).exists():
+            return ImageFont.truetype(str(self.ruta(ruta)), tam)
+        for respaldo in ("C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/arial.ttf"):  # modo edición directa
+            if Path(respaldo).exists():
+                if not getattr(self, "_aviso_fuente", False):
+                    print("AVISO: sin fuente de marca; uso Arial. Registra tus fuentes en marca/identidad.json.", flush=True)
+                    self._aviso_fuente = True
+                return ImageFont.truetype(respaldo, tam)
+        sys.exit(f"Falta la fuente '{clave}': ponla en marca/fuentes/ y regístrala en marca/identidad.json")
 
     def lienzo(self) -> Image.Image:
         return Image.new("RGBA", (self.w, self.h), (0, 0, 0, 0))

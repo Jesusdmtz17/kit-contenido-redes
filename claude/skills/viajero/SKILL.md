@@ -29,9 +29,25 @@ estructura con `scripts/nuevo_proyecto.ps1`) o dónde está el proyecto. Si la p
 una carpeta de proyecto, pregunta si los copias o mueves a `brutos\`; los intermedios siempre van a `trabajo\`.
 Para reutilizar la marca de otro proyecto: `nuevo_proyecto.ps1 -Nombre x -MarcaDe <carpeta de otro proyecto>`.
 
+## Modo de trabajo (pregunta esto al empezar un proyecto nuevo)
+
+Antes de cargar memoria o proponer nada, si `proyecto.md` no dice ya el modo, pregunta en un solo mensaje:
+
+> ¿Quieres **montar una identidad de marca** (perfil, colores, tipografías, tono; recomendado si vas a publicar con
+> constancia) o prefieres **ir directo a la edición** (solo el video, sin marca)?
+
+| Modo | Qué hace | Qué se omite |
+|---|---|---|
+| **Marca** | Onboarding de `marca/perfil.md` e `identidad-visual.md` (colores, fuentes, LUT), tendencias, guion con voz de marca, captions, métricas, aprendizajes | Nada |
+| **Edición directa** | Inventario, mapa del material, montaje, color entre cámaras, audio, subtítulos, borrador y render. Subtítulos con la fuente base y los colores neutros de los scripts | Tendencias, perfil, captions, series, métricas y toda la memoria de `marca/` salvo `aprendizajes.md` |
+
+Guarda la respuesta en `proyecto.md` (línea "Modo"). En edición directa no hagas preguntas de marca ni de audiencia;
+pide solo lo que la edición necesita (orden de clips, red de destino, textos en pantalla). El modo puede cambiarse
+después ("ahora quiero montar mi marca"): en ese caso corre el onboarding y deja `identidad.json` actualizado.
+
 ## Reglas no negociables
 
-- **Memoria primero, siempre** (por capas, ver "Economía de tokens"): al empezar, el resumen de `marca/perfil.md`,
+- **Memoria primero, en modo Marca** (por capas, ver "Economía de tokens"; en edición directa se omite): al empezar, el resumen de `marca/perfil.md`,
   `marca/aprendizajes.md` y las 3 entradas más recientes de `marca/historial.md`. No preguntes lo que ya está guardado.
 - **Guarda sobre la marcha** (no al final): todo lo aprendido del usuario, decisiones, preferencias de edición,
   correcciones que haga y resultados de videos van al archivo de `marca/` que corresponda (ver tabla abajo).

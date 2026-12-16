@@ -8,7 +8,8 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash, PowerShell, Skill
 
 Scripts: `~/.claude/skills/viajero/scripts/`. Python: `%KIT_HOME%\venv\Scripts\python.exe -I`.
 Referencias de esta skill: `resources/camaras.md` (perfiles de cámara y filtros FFmpeg) y `resources/audio-y-musica.md`.
-Identidad visual obligatoria: `marca\identidad-visual.md` (y `marca\identidad.json` para los scripts). Preferencias
+En **modo edición directa** (ver `viajero`) no hay marca: usa la fuente base y colores neutros de los scripts, no
+busques `marca\` y no preguntes por identidad. En modo Marca, identidad visual obligatoria: `marca\identidad-visual.md` (y `marca\identidad.json` para los scripts). Preferencias
 de edición aprendidas: sección Edición de `marca\aprendizajes.md` (léela antes de empezar). Las rutas `marca\`,
 `brutos\`, `audios\`, `trabajo\` y `salida\` son relativas a la carpeta del proyecto (directorio de trabajo).
 Motor de montaje reutilizable: `scripts/montar_reel.py` (ver "Etapa 4b").
