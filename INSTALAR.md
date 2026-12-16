@@ -34,7 +34,7 @@ los modelos Haiku, Sonnet y Opus. Tiempo total: 15-30 minutos, casi todo descarg
    ```
    Banderas útiles: `-SinModelos` (no descarga Whisper), `-SinProgramas` (ya tienes FFmpeg/Python/Node),
    `-SinPlaywright`, `-InstalarHyperFrames`, `-SoloArchivos` (solo copia skills y agentes), `-SoloVerificar`,
-   `-KitHome D:\kit` (otra carpeta para las herramientas; se guarda como variable de usuario `KIT_HOME`).
+   `-DestinoHowto <carpeta>` / `-SinHowto` / `-SoloHowto` (PDF del how-to), `-KitHome D:\kit` (otra carpeta para las herramientas; se guarda como variable de usuario `KIT_HOME`).
 3. **Si winget instaló algo nuevo**, abre una terminal nueva y vuelve a ejecutar el instalador (el PATH de la sesión
    no se refresca). Es idempotente: lo ya instalado se omite y lo distinto se respalda en `~\.claude\kit-respaldo-*`.
 4. **Reinicia Claude Code** (o abre una sesión nueva) para que cargue los skills, los agentes y el MCP de Playwright.
@@ -45,7 +45,16 @@ los modelos Haiku, Sonnet y Opus. Tiempo total: 15-30 minutos, casi todo descarg
    ```
    La verificación debe mostrar todo en `[OK]` y la prueba rápida debe terminar en `PRUEBA OK`.
 6. **Animaciones (opcional)**: `.\instalar.ps1 -InstalarHyperFrames` (necesita Node 22+).
-7. **Tipografías de tu marca**: las colocas por proyecto en `marca\fuentes\` (ver el how-to). No hace falta instalarlas en Windows.
+7. **How-to en PDF (último paso, no te lo saltes):** el instalador genera una guía de uso en español como PDF para que
+   la persona la lea con calma y la vuelva a consultar sin necesitar GitHub. **Pregúntale dónde quiere guardarla**
+   (Escritorio, Documentos u otra carpeta) y ejecuta:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\instalar.ps1 -SoloHowto -DestinoHowto "<carpeta elegida>"
+   ```
+   (Si ejecuta el instalador completo en una terminal, el propio script le pregunta.) Al terminar, dile la ruta exacta
+   del archivo `Kit de contenido - How-to.pdf` y sugiérele que lo deje a la mano. Usa Edge o Chrome, que ya vienen en
+   Windows; se puede regenerar cuando quiera con el mismo comando.
+8. **Tipografías de tu marca**: las colocas por proyecto en `marca\fuentes\` (ver el how-to). No hace falta instalarlas en Windows.
 
 ## Si algo falla
 

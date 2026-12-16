@@ -20,6 +20,9 @@
 .PARAMETER SinPlaywright      No registra el MCP de Playwright.
 .PARAMETER InstalarHyperFrames  Instala los skills de HyperFrames (HeyGen, terceros) con npx.
 .PARAMETER SoloVerificar      Solo ejecuta la verificacion.
+.PARAMETER DestinoHowto       Carpeta donde guardar el how-to en PDF (si no se indica, el script pregunta).
+.PARAMETER SinHowto           No genera el PDF del how-to.
+.PARAMETER SoloHowto          Solo (re)genera el PDF del how-to y termina.
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File .\instalar.ps1
@@ -33,7 +36,10 @@ param(
     [switch]$SinProgramas,
     [switch]$SinPlaywright,
     [switch]$InstalarHyperFrames,
-    [switch]$SoloVerificar
+    [switch]$SoloVerificar,
+    [string]$DestinoHowto,
+    [switch]$SinHowto,
+    [switch]$SoloHowto
 )
 $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
@@ -58,6 +64,40 @@ function Instalar-Winget($id, $nombre, $presente) {
     winget install --id $id -e --accept-package-agreements --accept-source-agreements --silent
     if ($LASTEXITCODE -ne 0) { Aviso "winget devolvio $LASTEXITCODE para $nombre; revisalo" } else { Ok "$nombre instalado" }
 }
+
+function Generar-Howto {
+    if ($SinHowto) { return }
+    $carpeta = $DestinoHowto
+    if (-not $carpeta) {
+        $escritorio = [Environment]::GetFolderPath("Desktop")
+        $documentos = [Environment]::GetFolderPath("MyDocuments")
+        Write-Host "`nEl how-to (guia de uso en espanol) se guarda como PDF para que lo leas con calma y lo vuelvas a consultar."
+        Write-Host "Donde quieres guardarlo?"
+        Write-Host "  1) Escritorio  ($escritorio)"
+        Write-Host "  2) Documentos  ($documentos)"
+        Write-Host "  3) Otra carpeta"
+        Write-Host "  4) No generarlo ahora"
+        try { $op = Read-Host "Elige 1-4" } catch { $op = $null }
+        switch ($op) {
+            "1" { $carpeta = $escritorio }
+            "2" { $carpeta = $documentos }
+            "3" { $carpeta = Read-Host "Ruta de la carpeta" }
+            default {
+                Aviso "How-to omitido. Para generarlo despues: instalar.ps1 -SoloHowto -DestinoHowto <carpeta>"
+                return
+            }
+        }
+    }
+    New-Item -ItemType Directory -Force -Path $carpeta | Out-Null
+    $pdf = Join-Path $carpeta "Kit de contenido - How-to.pdf"
+    $py = Join-Path $KitHome "venv\Scripts\python.exe"
+    if (-not (Test-Path $py)) { $py = (Get-Command python -ErrorAction SilentlyContinue).Source }
+    if (-not $py) { Aviso "No encuentro Python para generar el PDF; el how-to esta en docs\HOWTO.md"; return }
+    & $py -I (Join-Path $repo "herramientas\generar_howto_pdf.py") --salida $pdf
+    if ($LASTEXITCODE -eq 0) { Ok "How-to guardado en $pdf" } else { Aviso "No se pudo generar el PDF; el how-to esta en docs\HOWTO.md" }
+}
+
+if ($SoloHowto) { Generar-Howto; exit }
 
 if ($SoloVerificar) { & powershell -NoProfile -ExecutionPolicy Bypass -File $verificar; exit }
 
@@ -181,4 +221,5 @@ if ($InstalarHyperFrames) {
 # ---------- 6. Verificacion ----------
 Paso "6/6 Verificacion"
 & powershell -NoProfile -ExecutionPolicy Bypass -File $verificar
+Generar-Howto
 Write-Host "`nSiguiente paso: crea tu primer proyecto con claude\skills\viajero\scripts\nuevo_proyecto.ps1 (ver docs\HOWTO.md)."

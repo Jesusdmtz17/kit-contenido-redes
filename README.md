@@ -45,7 +45,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\sk
 cd <la carpeta que te indique>
 claude
 ```
-y dile: `/viajero nuevo video`. La guía completa, en español, está en **[docs/HOWTO.md](docs/HOWTO.md)**.
+y dile: `/viajero nuevo video`. La guía completa, en español, está en **[docs/HOWTO.md](docs/HOWTO.md)**. Al terminar la instalación se genera como **PDF**
+(`Kit de contenido - How-to.pdf`) en la carpeta que elijas (Escritorio, Documentos u otra), para leerla sin GitHub.
 
 ## Documentos
 
